@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Spring Boot Demo</title>
+</head>
+<body>
+  <h1>Send Message to Spring Boot</h1>
+  <input type="text" id="messageInput" placeholder="Enter a message">
+  <button onclick="sendMessage()">Send</button>
+
+  <p id="response"></p>
+
+<script>
+    async function sendMessage() {
+      const message = document.getElementById("messageInput").value;
+      const response = await fetch("http://localhost:8765/api/message", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: message })
+      });
+      const data = await response.json();
+      document.getElementById("response").innerText = "Server says: " + data.reply;
+    }
+
+    // Run sendMessage every 3 seconds (3000 milliseconds)
+    setInterval(sendMessage, 3000);
+</script>
+
+</body>
+</html>
